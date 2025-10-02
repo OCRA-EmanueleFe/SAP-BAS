@@ -1,0 +1,1499 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="SAP__measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="SAP__capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="SAP__aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="SAP__validation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="SAP__UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HTML5',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.HTML5.v1" Alias="SAP__HTML5"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PDF',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PDF.v1" Alias="SAP__PDF"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_SESSION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Session.v1" Alias="SAP__session"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HIERARCHY',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Hierarchy.v1" Alias="SAP__hierarchy"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001" Alias="SAP__self">
+            <Annotation Term="SAP__core.SchemaVersion" String="1.0.0"/>
+            <EntityType Name="ZMFG_MM_PO_DATA_CType">
+                <Key>
+                    <PropertyRef Name="file_id"/>
+                    <PropertyRef Name="line_id"/>
+                    <PropertyRef Name="line_no"/>
+                    <PropertyRef Name="IsActiveEntity"/>
+                </Key>
+                <Property Name="file_id" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="line_id" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="line_no" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="order_type" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="company_code" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="purchasing_org" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="purchasing_group" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="order_date" Type="Edm.Date"/>
+                <Property Name="plant" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="zyear" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="season" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="supplier" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="wave" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="matnr" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Property Name="storage_location" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="quantity_v" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="3"/>
+                <Property Name="quantity_u" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="delivery_date" Type="Edm.Date"/>
+                <Property Name="zcollection" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="business" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="order_reason" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="capsule" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="net_price_v" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="variable"/>
+                <Property Name="net_price_c" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="agreement" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="item" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="purchase_order" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="item_delete" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="status_row" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="DraftEntityCreationDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="DraftEntityLastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="__EntityControl" Type="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.EntityControl"/>
+                <Property Name="__FieldControl" Type="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.ZMFG_MM_PO_DATA_CControl"/>
+                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.SAP__Message)" Nullable="false"/>
+                <NavigationProperty Name="DraftAdministrativeData" Type="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.I_DraftAdministrativeDataType"/>
+                <NavigationProperty Name="SiblingEntity" Type="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.ZMFG_MM_PO_DATA_CType"/>
+                <NavigationProperty Name="_file" Type="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.ZMFG_MM_PO_FILE_CType" Nullable="false" Partner="_data">
+                    <ReferentialConstraint Property="file_id" ReferencedProperty="file_id"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="ZMFG_MM_PO_FILE_CType">
+                <Key>
+                    <PropertyRef Name="file_id"/>
+                    <PropertyRef Name="IsActiveEntity"/>
+                </Key>
+                <Property Name="file_id" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="file_status" Type="Edm.String" Nullable="false" MaxLength="20"/>
+                <Property Name="attachment" Type="Edm.Stream"/>
+                <Property Name="mimetype" Type="Edm.String" Nullable="false" MaxLength="128"/>
+                <Property Name="filename" Type="Edm.String" Nullable="false" MaxLength="128"/>
+                <Property Name="local_create_by" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="local_creste_at" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="local_last_change_by" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="local_last_change_at" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="last_change_at" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="DraftEntityCreationDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="DraftEntityLastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="__EntityControl" Type="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.EntityControl"/>
+                <Property Name="__FieldControl" Type="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.ZMFG_MM_PO_FILE_CControl"/>
+                <Property Name="__OperationControl" Type="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.ZMFG_MM_PO_FILE_COperationControl"/>
+                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.SAP__Message)" Nullable="false"/>
+                <NavigationProperty Name="DraftAdministrativeData" Type="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.I_DraftAdministrativeDataType"/>
+                <NavigationProperty Name="SiblingEntity" Type="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.ZMFG_MM_PO_FILE_CType"/>
+                <NavigationProperty Name="_data" Type="Collection(com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.ZMFG_MM_PO_DATA_CType)" Partner="_file">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="I_DraftAdministrativeDataType">
+                <Key>
+                    <PropertyRef Name="DraftUUID"/>
+                    <PropertyRef Name="DraftEntityType"/>
+                </Key>
+                <Property Name="DraftUUID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="DraftEntityType" Type="Edm.String" Nullable="false" MaxLength="30"/>
+                <Property Name="CreationDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="CreatedByUser" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="LastChangedByUser" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="DraftAccessType" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="ProcessingStartDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="InProcessByUser" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="DraftIsKeptByUser" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="EnqueueStartDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="DraftIsCreatedByMe" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="DraftIsLastChangedByMe" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="DraftIsProcessedByMe" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="CreatedByUserDescription" Type="Edm.String" Nullable="false" MaxLength="80"/>
+                <Property Name="LastChangedByUserDescription" Type="Edm.String" Nullable="false" MaxLength="80"/>
+                <Property Name="InProcessByUserDescription" Type="Edm.String" Nullable="false" MaxLength="80"/>
+            </EntityType>
+            <ComplexType Name="ZMFG_MM_PO_DATA_CControl">
+                <Property Name="agreement" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="business" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="capsule" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="company_code" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="delivery_date" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="item" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="item_delete" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="matnr" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="net_price_c" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="net_price_v" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="order_date" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="order_reason" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="order_type" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="plant" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="purchasing_group" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="purchasing_org" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="quantity_u" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="quantity_v" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="season" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="storage_location" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="supplier" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="wave" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="zcollection" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="zyear" Type="Edm.Byte" Nullable="false"/>
+            </ComplexType>
+            <ComplexType Name="ZMFG_MM_PO_FILE_CControl">
+                <Property Name="file_status" Type="Edm.Byte" Nullable="false"/>
+            </ComplexType>
+            <ComplexType Name="ZMFG_MM_PO_FILE_COperationControl">
+                <Property Name="Edit" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="uploadExcelData" Type="Edm.Boolean" Nullable="false"/>
+            </ComplexType>
+            <ComplexType Name="EntityControl">
+                <Property Name="Deletable" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="Updatable" Type="Edm.Boolean" Nullable="false"/>
+            </ComplexType>
+            <ComplexType Name="SAP__Message">
+                <Property Name="code" Type="Edm.String" Nullable="false"/>
+                <Property Name="message" Type="Edm.String" Nullable="false"/>
+                <Property Name="target" Type="Edm.String"/>
+                <Property Name="additionalTargets" Type="Collection(Edm.String)" Nullable="false"/>
+                <Property Name="transition" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="numericSeverity" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="longtextUrl" Type="Edm.String"/>
+            </ComplexType>
+            <Action Name="Discard" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.ZMFG_MM_PO_FILE_CType" Nullable="false"/>
+            </Action>
+            <Action Name="uploadExcelData" EntitySetPath="_it" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.ZMFG_MM_PO_FILE_CType" Nullable="false"/>
+                <ReturnType Type="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.ZMFG_MM_PO_FILE_CType" Nullable="false"/>
+            </Action>
+            <Action Name="Activate" EntitySetPath="_it" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.ZMFG_MM_PO_FILE_CType" Nullable="false"/>
+                <ReturnType Type="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.ZMFG_MM_PO_FILE_CType" Nullable="false"/>
+            </Action>
+            <Action Name="Edit" EntitySetPath="_it" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.ZMFG_MM_PO_FILE_CType" Nullable="false"/>
+                <Parameter Name="PreserveChanges" Type="Edm.Boolean" Nullable="false"/>
+                <ReturnType Type="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.ZMFG_MM_PO_FILE_CType" Nullable="false"/>
+            </Action>
+            <Action Name="Prepare" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.ZMFG_MM_PO_FILE_CType" Nullable="false"/>
+            </Action>
+            <Action Name="Resume" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.ZMFG_MM_PO_FILE_CType" Nullable="false"/>
+            </Action>
+            <EntityContainer Name="Container">
+                <EntitySet Name="I_DraftAdministrativeData" EntityType="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.I_DraftAdministrativeDataType"/>
+                <EntitySet Name="ZMFG_MM_PO_DATA_C" EntityType="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.ZMFG_MM_PO_DATA_CType">
+                    <NavigationPropertyBinding Path="DraftAdministrativeData" Target="I_DraftAdministrativeData"/>
+                    <NavigationPropertyBinding Path="SiblingEntity" Target="ZMFG_MM_PO_DATA_C"/>
+                    <NavigationPropertyBinding Path="_file" Target="ZMFG_MM_PO_FILE_C"/>
+                </EntitySet>
+                <EntitySet Name="ZMFG_MM_PO_FILE_C" EntityType="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.ZMFG_MM_PO_FILE_CType">
+                    <NavigationPropertyBinding Path="DraftAdministrativeData" Target="I_DraftAdministrativeData"/>
+                    <NavigationPropertyBinding Path="SiblingEntity" Target="ZMFG_MM_PO_FILE_C"/>
+                    <NavigationPropertyBinding Path="_data" Target="ZMFG_MM_PO_DATA_C"/>
+                </EntitySet>
+            </EntityContainer>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/file_id">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="UUID"/>
+                <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/line_id">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="UUID"/>
+                <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/line_no">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/order_type">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/order_type"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Tipo doc. d'acquisto"/>
+                <Annotation Term="SAP__common.Heading" String="Tipo"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Tipo di documento d'acquisto"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/company_code">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/company_code"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Società"/>
+                <Annotation Term="SAP__common.Heading" String="Soc."/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/purchasing_org">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/purchasing_org"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Org. acquisti"/>
+                <Annotation Term="SAP__common.Heading" String="OrgA"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Organizzazione acquisti"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/purchasing_group">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/purchasing_group"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Gruppo acquisti"/>
+                <Annotation Term="SAP__common.Heading" String="GrA"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/order_date">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/order_date"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/plant">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/plant"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Divisione"/>
+                <Annotation Term="SAP__common.Heading" String="Div."/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/zyear">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/zyear"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Esercizio stag."/>
+                <Annotation Term="SAP__common.Heading" String="EsSt"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/season">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/season"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Stagione"/>
+                <Annotation Term="SAP__common.Heading" String="Stag"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Categoria stagione"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/supplier">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/supplier"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Fornitore"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Numero conto del fornitore"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/wave">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/wave"/>
+                <Annotation Term="SAP__common.Label" String="Wave"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/matnr">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/matnr"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Materiale"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Codice materiale"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/storage_location">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/storage_location"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Magazzino"/>
+                <Annotation Term="SAP__common.Heading" String="Mag."/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/quantity_v">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/quantity_v"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/quantity_u">
+                <Annotation Term="SAP__common.IsUnit"/>
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/quantity_u"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/delivery_date">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/delivery_date"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/zcollection">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/zcollection"/>
+                <Annotation Term="SAP__common.Label" String="Collection"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/business">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/business"/>
+                <Annotation Term="SAP__common.Label" String="Business"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/order_reason">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/order_reason"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Motivo dell'ordine"/>
+                <Annotation Term="SAP__common.Heading" String="MtvOr"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Motivo dell'ordine (motivo dell'operazione)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/capsule">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/capsule"/>
+                <Annotation Term="SAP__common.Label" String="Evento"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/net_price_v">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/net_price_v"/>
+                <Annotation Term="SAP__measures.ISOCurrency" Path="net_price_c"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/net_price_c">
+                <Annotation Term="SAP__common.IsCurrency"/>
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/net_price_c"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/agreement">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/agreement"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Contratto quadro"/>
+                <Annotation Term="SAP__common.Heading" String="Contr."/>
+                <Annotation Term="SAP__common.QuickInfo" String="Numero del contratto superiore"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/item">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/item"/>
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.Label" String="Pos. contratto"/>
+                <Annotation Term="SAP__common.Heading" String="Pos."/>
+                <Annotation Term="SAP__common.QuickInfo" String="Numero pos. contratto superiore"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/purchase_order">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Documento d'acquisto"/>
+                <Annotation Term="SAP__common.Heading" String="Doc. acq."/>
+                <Annotation Term="SAP__common.QuickInfo" String="Numero del documento acquisti"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/item_delete">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/item_delete"/>
+                <Annotation Term="SAP__common.Label" String="Indicatore"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Indicatore generale"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/status_row">
+                <Annotation Term="SAP__core.Computed"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/HasDraftEntity">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Possiede una bozza"/>
+                <Annotation Term="SAP__common.Heading" String="Poss.bozza"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Bozza - Indicatore - Possiede una bozza del documento"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/DraftEntityCreationDateTime">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Data creazione bozza"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/DraftEntityLastChangeDateTime">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Data ultima modifica della bozza"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/HasActiveEntity">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Possiede doc. attivo"/>
+                <Annotation Term="SAP__common.Heading" String="PossDocAtt"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Bozza - Indicatore - Possiede un documento attivo"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/IsActiveEntity">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="È attivo"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Bozza - Indicatore - È un documento attivo"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__EntityControl">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZMFG_MM_PO_DATA_C">
+                <Annotation Term="SAP__capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="_file"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.DraftNode">
+                    <Record/>
+                </Annotation>
+                <Annotation Term="SAP__common.DraftActivationVia">
+                    <Collection>
+                        <String>SAP__self.Container/ZMFG_MM_PO_FILE_C</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="Filterable" Bool="true"/>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="item_delete"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SingleValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="DraftEntityCreationDateTime"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SingleRange"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="DraftEntityLastChangeDateTime"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SingleRange"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="NonFilterableProperties">
+                            <Collection>
+                                <PropertyPath>__EntityControl</PropertyPath>
+                                <PropertyPath>__FieldControl</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>__EntityControl</PropertyPath>
+                                <PropertyPath>__FieldControl</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Path="__EntityControl/Deletable"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Path="__EntityControl/Updatable"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType">
+                <Annotation Term="SAP__common.Label" String="Ocra: projection view"/>
+                <Annotation Term="SAP__UI.HeaderInfo">
+                    <Record>
+                        <PropertyValue Property="TypeName" String="File Data"/>
+                        <PropertyValue Property="TypeNamePlural" String="File Data"/>
+                        <PropertyValue Property="Description">
+                            <Record Type="SAP__UI.DataField">
+                                <PropertyValue Property="Value" Path="file_id"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__UI.LineItem">
+                    <Collection>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Delete"/>
+                            <PropertyValue Property="Value" Path="item_delete"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Status"/>
+                            <PropertyValue Property="Criticality" Path="status_row"/>
+                            <PropertyValue Property="CriticalityRepresentation" EnumMember="SAP__UI.CriticalityRepresentationType/WithIcon"/>
+                            <PropertyValue Property="Value" Path="status_row"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Row"/>
+                            <PropertyValue Property="Value" Path="line_no"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Purchase order"/>
+                            <PropertyValue Property="Value" Path="purchase_order"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Order Type"/>
+                            <PropertyValue Property="Value" Path="order_type"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Company Code"/>
+                            <PropertyValue Property="Value" Path="company_code"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Purchase Organisation"/>
+                            <PropertyValue Property="Value" Path="purchasing_org"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Purchase Group"/>
+                            <PropertyValue Property="Value" Path="purchasing_group"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Order Date"/>
+                            <PropertyValue Property="Value" Path="order_date"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Plant"/>
+                            <PropertyValue Property="Value" Path="plant"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Year"/>
+                            <PropertyValue Property="Value" Path="zyear"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Season"/>
+                            <PropertyValue Property="Value" Path="season"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Supplier"/>
+                            <PropertyValue Property="Value" Path="supplier"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Wave"/>
+                            <PropertyValue Property="Value" Path="wave"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Material"/>
+                            <PropertyValue Property="Value" Path="matnr"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Storage Location"/>
+                            <PropertyValue Property="Value" Path="storage_location"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Quantity"/>
+                            <PropertyValue Property="Value" Path="quantity_v"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Unit"/>
+                            <PropertyValue Property="Value" Path="quantity_u"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Delivery Date"/>
+                            <PropertyValue Property="Value" Path="delivery_date"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Collection"/>
+                            <PropertyValue Property="Value" Path="zcollection"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Business"/>
+                            <PropertyValue Property="Value" Path="business"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Order Reason"/>
+                            <PropertyValue Property="Value" Path="order_reason"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Capsule"/>
+                            <PropertyValue Property="Value" Path="capsule"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Net price"/>
+                            <PropertyValue Property="Value" Path="net_price_v"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Agreement"/>
+                            <PropertyValue Property="Value" Path="agreement"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Item"/>
+                            <PropertyValue Property="Value" Path="item"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container">
+                <Annotation Term="SAP__CodeList.CurrencyCodes">
+                    <Record>
+                        <PropertyValue Property="Url" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="Currencies"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__CodeList.UnitsOfMeasure">
+                    <Record>
+                        <PropertyValue Property="Url" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="UnitsOfMeasure"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__aggregation.ApplySupported">
+                    <Record>
+                        <PropertyValue Property="Transformations">
+                            <Collection>
+                                <String>aggregate</String>
+                                <String>groupby</String>
+                                <String>filter</String>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Rollup" EnumMember="SAP__aggregation.RollupType/None"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+                <Annotation Term="SAP__capabilities.FilterFunctions">
+                    <Collection>
+                        <String>eq</String>
+                        <String>ne</String>
+                        <String>gt</String>
+                        <String>ge</String>
+                        <String>lt</String>
+                        <String>le</String>
+                        <String>and</String>
+                        <String>or</String>
+                        <String>contains</String>
+                        <String>startswith</String>
+                        <String>endswith</String>
+                        <String>any</String>
+                        <String>all</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SupportedFormats">
+                    <Collection>
+                        <String>application/json</String>
+                        <String>application/pdf</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__PDF.Features">
+                    <Record>
+                        <PropertyValue Property="DocumentDescriptionReference" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="DocumentDescriptionCollection" String="MyDocumentDescriptions"/>
+                        <PropertyValue Property="ArchiveFormat" Bool="true"/>
+                        <PropertyValue Property="Border" Bool="true"/>
+                        <PropertyValue Property="CoverPage" Bool="true"/>
+                        <PropertyValue Property="FitToPage" Bool="true"/>
+                        <PropertyValue Property="FontName" Bool="true"/>
+                        <PropertyValue Property="FontSize" Bool="true"/>
+                        <PropertyValue Property="Margin" Bool="true"/>
+                        <PropertyValue Property="Padding" Bool="true"/>
+                        <PropertyValue Property="Signature" Bool="true"/>
+                        <PropertyValue Property="HeaderFooter" Bool="true"/>
+                        <PropertyValue Property="ResultSizeDefault" Int="20000"/>
+                        <PropertyValue Property="ResultSizeMaximum" Int="20000"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.KeyAsSegmentSupported"/>
+                <Annotation Term="SAP__capabilities.AsynchronousRequestsSupported"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/file_id">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="UUID"/>
+                <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/file_status">
+                <Annotation Term="SAP__common.FieldControl" Path="__FieldControl/file_status"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/attachment">
+                <Annotation Term="SAP__core.ContentDisposition">
+                    <Record>
+                        <PropertyValue Property="Filename" Path="filename"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.MediaType" Path="mimetype"/>
+                <Annotation Term="SAP__core.AcceptableMediaTypes">
+                    <Collection>
+                        <String>application/vnd.openxmlformats-officedocument.spreadsheetml.sheet</String>
+                        <String>application/vnd.openxml.formats-officedocument.spreadsheetml.sheet</String>
+                        <String>application/vnd.ms-excel</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Label" String="Attchment"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Ocra attachment"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/local_create_by">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Autore creazione"/>
+                <Annotation Term="SAP__common.Heading" String="Autore cr."/>
+                <Annotation Term="SAP__common.QuickInfo" String="Creato dall'utente"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/local_last_change_by">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Autore modifica"/>
+                <Annotation Term="SAP__common.Heading" String="Aut. mod."/>
+                <Annotation Term="SAP__common.QuickInfo" String="Ultima modifica dell'istanza locale tramite utente"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/HasDraftEntity">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Possiede una bozza"/>
+                <Annotation Term="SAP__common.Heading" String="Poss.bozza"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Bozza - Indicatore - Possiede una bozza del documento"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/DraftEntityCreationDateTime">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Data creazione bozza"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/DraftEntityLastChangeDateTime">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Data ultima modifica della bozza"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/HasActiveEntity">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Possiede doc. attivo"/>
+                <Annotation Term="SAP__common.Heading" String="PossDocAtt"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Bozza - Indicatore - Possiede un documento attivo"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/IsActiveEntity">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="È attivo"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Bozza - Indicatore - È un documento attivo"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/__EntityControl">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/__FieldControl">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/__OperationControl">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/_data">
+                <Annotation Term="SAP__common.Composition"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZMFG_MM_PO_FILE_C">
+                <Annotation Term="SAP__capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="_data"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.DraftRoot">
+                    <Record>
+                        <PropertyValue Property="DiscardAction" String="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.Discard"/>
+                        <PropertyValue Property="ActivationAction" String="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.Activate"/>
+                        <PropertyValue Property="EditAction" String="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.Edit"/>
+                        <PropertyValue Property="PreparationAction" String="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.Prepare"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="Filterable" Bool="true"/>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="DraftEntityCreationDateTime"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SingleRange"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="DraftEntityLastChangeDateTime"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SingleRange"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="NonFilterableProperties">
+                            <Collection>
+                                <PropertyPath>__EntityControl</PropertyPath>
+                                <PropertyPath>__FieldControl</PropertyPath>
+                                <PropertyPath>__OperationControl</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>__EntityControl</PropertyPath>
+                                <PropertyPath>__FieldControl</PropertyPath>
+                                <PropertyPath>__OperationControl</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Path="__EntityControl/Deletable"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Path="__EntityControl/Updatable"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.uploadExcelData(SAP__self.ZMFG_MM_PO_FILE_CType)">
+                <Annotation Term="SAP__core.OperationAvailable" Path="_it/__OperationControl/uploadExcelData"/>
+                <Annotation Term="SAP__common.SideEffects" Qualifier="SAP__Action_uploadExcelData">
+                    <Record Type="SAP__common.SideEffectsType">
+                        <PropertyValue Property="TargetEntities">
+                            <Collection>
+                                <NavigationPropertyPath/>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="TargetProperties">
+                            <Collection>
+                                <String>_it/SAP__Messages</String>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.Edit(SAP__self.ZMFG_MM_PO_FILE_CType)">
+                <Annotation Term="SAP__core.OperationAvailable" Path="_it/__OperationControl/Edit"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType">
+                <Annotation Term="SAP__common.Label" String="Ocra: projection view"/>
+                <Annotation Term="SAP__common.SideEffects" Qualifier="SAP__Field_attachment">
+                    <Record Type="SAP__common.SideEffectsType">
+                        <PropertyValue Property="SourceProperties">
+                            <Collection>
+                                <PropertyPath>attachment</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="TargetEntities">
+                            <Collection>
+                                <NavigationPropertyPath>_data</NavigationPropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="TargetProperties">
+                            <Collection>
+                                <String>file_status</String>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__UI.DataPoint" Qualifier="tqFlSt">
+                    <Record>
+                        <PropertyValue Property="Value" Path="file_status"/>
+                        <PropertyValue Property="Title" String="File Status"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__UI.DataPoint" Qualifier="tqfileid">
+                    <Record>
+                        <PropertyValue Property="Value" Path="filename"/>
+                        <PropertyValue Property="Title" String="File"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__UI.DataPoint" Qualifier="tqChAt">
+                    <Record>
+                        <PropertyValue Property="Value" Path="local_last_change_at"/>
+                        <PropertyValue Property="Title" String="Last Change At"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__UI.HeaderFacets">
+                    <Collection>
+                        <Record Type="SAP__UI.ReferenceFacet">
+                            <PropertyValue Property="ID" String="filename"/>
+                            <PropertyValue Property="Target" AnnotationPath="@SAP__UI.DataPoint#tqfileid"/>
+                        </Record>
+                        <Record Type="SAP__UI.ReferenceFacet">
+                            <PropertyValue Property="ID" String="last_change_at"/>
+                            <PropertyValue Property="Target" AnnotationPath="@SAP__UI.DataPoint#tqChAt"/>
+                        </Record>
+                        <Record Type="SAP__UI.ReferenceFacet">
+                            <PropertyValue Property="ID" String="File_status"/>
+                            <PropertyValue Property="Target" AnnotationPath="@SAP__UI.DataPoint#tqFlSt"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__UI.Facets">
+                    <Collection>
+                        <Record Type="SAP__UI.ReferenceFacet">
+                            <PropertyValue Property="Label" String="File Upload"/>
+                            <PropertyValue Property="ID" String="idFile"/>
+                            <PropertyValue Property="Target" AnnotationPath="@SAP__UI.Identification"/>
+                        </Record>
+                        <Record Type="SAP__UI.ReferenceFacet">
+                            <PropertyValue Property="Label" String="Excel data"/>
+                            <PropertyValue Property="ID" String="idData"/>
+                            <PropertyValue Property="Target" AnnotationPath="_data/@SAP__UI.LineItem"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__UI.HeaderInfo">
+                    <Record>
+                        <PropertyValue Property="TypeName" String="User File"/>
+                        <PropertyValue Property="TypeNamePlural" String="User Files"/>
+                        <PropertyValue Property="Title">
+                            <Record Type="SAP__UI.DataField">
+                                <PropertyValue Property="Value" Path="filename"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__UI.Identification">
+                    <Collection>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="select Excel file to upload"/>
+                            <PropertyValue Property="Value" Path="attachment"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataFieldForAction">
+                            <PropertyValue Property="Label" String="Process data"/>
+                            <PropertyValue Property="Action" String="com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.uploadExcelData(com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.ZMFG_MM_PO_FILE_CType)"/>
+                            <PropertyValue Property="InvocationGrouping" EnumMember="SAP__UI.OperationGroupingType/Isolated"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__UI.LineItem">
+                    <Collection>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="File Status"/>
+                            <PropertyValue Property="Value" Path="file_status"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Filename"/>
+                            <PropertyValue Property="Value" Path="filename"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Last Used at"/>
+                            <PropertyValue Property="Value" Path="local_last_change_at"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="Communication.Contact">
+                    <Record/>
+                </Annotation>
+                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/DraftEntityType">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="ID entità bozza"/>
+                <Annotation Term="SAP__common.QuickInfo" String="ID entità della bozza"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/CreatedByUser">
+                <Annotation Term="SAP__common.Text" Path="CreatedByUserDescription"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/i_draftadministrativeuservh/0001;ps='srvd-zmfg_mm_po_create_app_srv-0001';va='com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.et-i_draftadministrativedata.createdbyuser'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Label" String="Autore creazione bozza"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/LastChangedByUser">
+                <Annotation Term="SAP__common.Text" Path="LastChangedByUserDescription"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/i_draftadministrativeuservh/0001;ps='srvd-zmfg_mm_po_create_app_srv-0001';va='com.sap.gateway.srvd.zmfg_mm_po_create_app_srv.v0001.et-i_draftadministrativedata.lastchangedbyuser'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Label" String="Autore ultima modifica della bozza"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/DraftAccessType">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Tipo accesso bozza"/>
+                <Annotation Term="SAP__common.Heading" String="Tipo di accesso bozza"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Tipo di accesso bozza"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/InProcessByUser">
+                <Annotation Term="SAP__common.Text" Path="InProcessByUserDescription"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Bozza elaborata da"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType">
+                <Annotation Term="SAP__common.Label" String="Dati di gestione per la bozza"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/I_DraftAdministrativeData">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="true"/>
+                        <PropertyValue Property="UnsupportedExpressions" EnumMember="SAP__capabilities.SearchExpressions/AND SAP__capabilities.SearchExpressions/OR SAP__capabilities.SearchExpressions/NOT SAP__capabilities.SearchExpressions/group SAP__capabilities.SearchExpressions/phrase"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="Filterable" Bool="true"/>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="CreationDateTime"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SingleRange"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="LastChangeDateTime"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SingleRange"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/DraftUUID">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Bozza (ID tecnico)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/ProcessingStartDateTime">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Bozza in elaborazione da"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/DraftIsKeptByUser">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Bozza conservata dall'utente"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/EnqueueStartDateTime">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Bozza bloccata a partire da"/>
+                <Annotation Term="SAP__common.Heading" String="Bozza bloccata a part. da"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/DraftIsCreatedByMe">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Bozza creata dall'utente"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/DraftIsLastChangedByMe">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Ultima data di modifica bozza utente"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/DraftIsProcessedByMe">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Bozza elaborata dall'utente"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/CreatedByUserDescription">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Autore della bozza (descrizione)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/LastChangedByUserDescription">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Autore ultima modif. bozza (descrizione)"/>
+                <Annotation Term="SAP__common.Heading" String="Autore ultima modifica della bozza (descrizione)"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Autore ultima modifica della bozza (descrizione)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/InProcessByUserDescription">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Bozza in elaborazione da (descrizione)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/_file">
+                <Annotation Term="SAP__UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/mimetype">
+                <Annotation Term="SAP__UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/local_creste_at">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Data creazione"/>
+                <Annotation Term="SAP__common.Heading" String="Data cr."/>
+                <Annotation Term="SAP__common.QuickInfo" String="Data/Ora di creazione"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/last_change_at">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Data di modifica"/>
+                <Annotation Term="SAP__common.Heading" String="Data mod."/>
+                <Annotation Term="SAP__common.QuickInfo" String="Data e ora dell'ultima modifica"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__EntityControl/Deletable">
+                <Annotation Term="SAP__common.Label" String="Dyn. Method Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Method Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Method Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__EntityControl/Updatable">
+                <Annotation Term="SAP__common.Label" String="Dyn. Method Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Method Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Method Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/agreement">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/business">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/capsule">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/company_code">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/delivery_date">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/item">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/item_delete">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/matnr">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/net_price_c">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/net_price_v">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/order_date">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/order_reason">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/order_type">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/plant">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/purchasing_group">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/purchasing_org">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/quantity_u">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/quantity_v">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/season">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/storage_location">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/supplier">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/wave">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/zcollection">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CType/__FieldControl/zyear">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/local_last_change_at">
+                <Annotation Term="SAP__common.Label" String="Data di modifica"/>
+                <Annotation Term="SAP__common.Heading" String="Data mod."/>
+                <Annotation Term="SAP__common.QuickInfo" String="Data e ora dell'ultima modifica dell'istanza locale"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/__EntityControl/Deletable">
+                <Annotation Term="SAP__common.Label" String="Dyn. Method Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Method Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Method Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/__EntityControl/Updatable">
+                <Annotation Term="SAP__common.Label" String="Dyn. Method Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Method Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Method Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/__FieldControl/file_status">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/__OperationControl/Edit">
+                <Annotation Term="SAP__common.Label" String="Dyn. Action Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Action Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Action Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CType/__OperationControl/uploadExcelData">
+                <Annotation Term="SAP__common.Label" String="Dyn. Action Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Action Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Action Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/CreationDateTime">
+                <Annotation Term="SAP__common.Label" String="Data creazione bozza"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/LastChangeDateTime">
+                <Annotation Term="SAP__common.Label" String="Data ultima modifica della bozza"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/agreement">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/business">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/capsule">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/company_code">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/delivery_date">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/item">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/item_delete">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/matnr">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/net_price_c">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/net_price_v">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/order_date">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/order_reason">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/order_type">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/plant">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/purchasing_group">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/purchasing_org">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/quantity_u">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/quantity_v">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/season">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/storage_location">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/supplier">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/wave">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/zcollection">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_DATA_CControl/zyear">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_CControl/file_status">
+                <Annotation Term="SAP__common.Label" String="Dyn. Field Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Field Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Field Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_COperationControl/Edit">
+                <Annotation Term="SAP__common.Label" String="Dyn. Action Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Action Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Action Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMFG_MM_PO_FILE_COperationControl/uploadExcelData">
+                <Annotation Term="SAP__common.Label" String="Dyn. Action Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Action Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Action Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.EntityControl/Deletable">
+                <Annotation Term="SAP__common.Label" String="Dyn. Method Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Method Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Method Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.EntityControl/Updatable">
+                <Annotation Term="SAP__common.Label" String="Dyn. Method Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Method Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Method Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Edit(SAP__self.ZMFG_MM_PO_FILE_CType)/PreserveChanges">
+                <Annotation Term="SAP__common.Label" String="VERO"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Elemento dati per dominio BOOLE: TRUE (='X') e FALSE (=' ')"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

@@ -1,0 +1,216 @@
+{
+    "_version": "1.60.0",
+    "sap.app": {
+        "id": "zmfgpocreate.zmfgpocreatemodule",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "0.0.1"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "resources": "resources.json",
+        "sourceTemplate": {
+            "id": "@sap/generator-fiori:lrop",
+            "version": "1.18.4",
+            "toolsId": "42e15225-94c2-48ee-8576-a6d909cf5ee8"
+        },
+        "dataSources": {
+            "annotation": {
+                "type": "ODataAnnotation",
+                "uri": "annotations/annotation.xml",
+                "settings": {
+                    "localUri": "annotations/annotation.xml"
+                }
+            },
+            "mainService": {
+                "uri": "/sap/opu/odata4/sap/zmfg_mm_po_create_app_sb/srvd/sap/zmfg_mm_po_create_app_srv/0001/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [
+                        "annotation"
+                    ],
+                    "localUri": "localService/mainService/metadata.xml",
+                    "odataVersion": "4.0"
+                }
+            }
+        },
+        "crossNavigation": {
+            "inbounds": {
+                "ZMFG_PO_CREATE-display": {
+                    "semanticObject": "ZMFG_PO_CREATE",
+                    "action": "display",
+                    "title": "{{ZMFG_PO_CREATE-display.flpTitle}}",
+                    "signature": {
+                        "parameters": {},
+                        "additionalParameters": "allowed"
+                    }
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": true,
+        "dependencies": {
+            "minUI5Version": "1.120.14",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {},
+                "sap.fe.templates": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "zmfgpocreate.zmfgpocreatemodule.i18n.i18n"
+                }
+            },
+            "": {
+                "dataSource": "mainService",
+                "preload": true,
+                "settings": {
+                    "operationMode": "Server",
+                    "autoExpandSelect": true,
+                    "earlyRequests": true
+                }
+            },
+            "@i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "uri": "i18n/i18n.properties"
+            }
+        },
+        "resources": {
+            "css": []
+        },
+        "routing": {
+            "config": {},
+            "routes": [
+                {
+                    "pattern": ":?query:",
+                    "name": "ZMFG_MM_PO_FILE_CList",
+                    "target": "ZMFG_MM_PO_FILE_CList"
+                },
+                {
+                    "pattern": "ZMFG_MM_PO_FILE_C({key}):?query:",
+                    "name": "ZMFG_MM_PO_FILE_CObjectPage",
+                    "target": "ZMFG_MM_PO_FILE_CObjectPage"
+                },
+                {
+                    "pattern": "ZMFG_MM_PO_FILE_C({key})/_data({key2}):?query:",
+                    "name": "ZMFG_MM_PO_DATA_CObjectPage",
+                    "target": "ZMFG_MM_PO_DATA_CObjectPage"
+                }
+            ],
+            "targets": {
+                "ZMFG_MM_PO_FILE_CList": {
+                    "type": "Component",
+                    "id": "ZMFG_MM_PO_FILE_CList",
+                    "name": "sap.fe.templates.ListReport",
+                    "options": {
+                        "settings": {
+                            "contextPath": "/ZMFG_MM_PO_FILE_C",
+                            "variantManagement": "Page",
+                            "navigation": {
+                                "ZMFG_MM_PO_FILE_C": {
+                                    "detail": {
+                                        "route": "ZMFG_MM_PO_FILE_CObjectPage"
+                                    }
+                                }
+                            },
+                            "controlConfiguration": {
+                                "@com.sap.vocabularies.UI.v1.LineItem": {
+                                    "tableSettings": {
+                                        "type": "ResponsiveTable",
+                                        "growingThreshold": false,
+                                        "selectionLimit": 2
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "ZMFG_MM_PO_FILE_CObjectPage": {
+                    "type": "Component",
+                    "id": "ZMFG_MM_PO_FILE_CObjectPage",
+                    "name": "sap.fe.templates.ObjectPage",
+                    "options": {
+                        "settings": {
+                            "editableHeaderContent": false,
+                            "contextPath": "/ZMFG_MM_PO_FILE_C",
+                            "navigation": {
+                                "_data": {
+                                    "detail": {
+                                        "route": "ZMFG_MM_PO_DATA_CObjectPage"
+                                    }
+                                }
+                            },
+                            "controlConfiguration": {
+                                "_data/@com.sap.vocabularies.UI.v1.LineItem": {
+                                    "tableSettings": {
+                                        "multiSelect": true,
+                                        "enableMassEdit": true,
+                                        "quickVariantSelection": {
+                                            "showCounts": true
+                                        },
+                                        "selectAll": true,
+                                        "selectionLimit": 10,
+                                        "enablePaste": true,
+                                        "selectionMode": "Multi"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "ZMFG_MM_PO_DATA_CObjectPage": {
+                    "type": "Component",
+                    "id": "ZMFG_MM_PO_DATA_CObjectPage",
+                    "name": "sap.fe.templates.ObjectPage",
+                    "options": {
+                        "settings": {
+                            "editableHeaderContent": false,
+                            "contextPath": "/ZMFG_MM_PO_FILE_C/_data"
+                        }
+                    }
+                }
+            }
+        },
+        "extends": {
+            "extensions": {
+                "sap.ui.controllerExtensions": {
+                    "sap.fe.templates.ObjectPage.ObjectPageController": {
+                        "controllerName": "zmfgpocreate.zmfgpocreatemodule.ext.controller.ControllerObjectPage"
+                    },
+                    "sap.fe.templates.ListReport.ListReportController": {
+                        "controllerName": "zmfgpocreate.zmfgpocreatemodule.ext.controller.ControllerListReport"
+                    }
+                }
+            }
+        }
+    },
+    "sap.fiori": {
+        "registrationIds": [],
+        "archeType": "transactional"
+    }
+}
